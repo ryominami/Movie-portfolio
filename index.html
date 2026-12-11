@@ -59,6 +59,8 @@
         "award": "COLOTEK AIアニメコンテスト ノミネート"
     }
     </script>
+    <link rel="stylesheet" href="premiere/premiere.css">
+    <link rel="preload" as="image" href="images/hero-reel.webp" fetchpriority="high">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <style id="v4-style">
@@ -1160,13 +1162,31 @@
         .jny-poster-static { display: block; width: 100%; max-width: 640px; border-radius: 14px; margin-bottom: 18px; aspect-ratio: 16/9; object-fit: cover; }
     }
     </style>
+    <link rel="stylesheet" href="v11/v11.css">
+    <meta name="theme-color" content="#0b0906">
 </head>
-<body>
+<body class="nav-on-dark">
+    <div class="v11-leader" id="v11Leader" aria-hidden="true">
+        <i class="v11-leader-half v11-leader-half--t"></i><i class="v11-leader-half v11-leader-half--b"></i>
+        <div class="v11-leader-dial">
+            <i class="v11-leader-sweep"></i>
+            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="74" stroke-width="1.2"/>
+                <path d="M100 0v200M0 100h200" stroke-width=".8" opacity=".55"/>
+                <g class="v11-leader-num" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(50 30)">
+                    <path d="M26 36A24 24 0 1 1 48 68A27 27 0 1 1 24 106"/><path d="M24 48A26 26 0 1 1 70 64L24 120H78"/><path d="M40 38L58 22V120"/>
+                </g>
+            </svg>
+        </div>
+        <p class="v11-leader-cap"><span>RYO STUDIO</span><span>PICTURE START</span><span>REEL 01</span></p>
+    </div>
+    <script>(function(){try{var l=document.getElementById("v11Leader");if(!l)return;var h=location.hash;if(sessionStorage.getItem("v11lead")||(h&&h!=="#hero")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){l.parentNode.removeChild(l);return}sessionStorage.setItem("v11lead","1");var t0=performance.now(),at=0;window.__v11open=function(){if(at)return at;var w=Math.max(0,t0+980-performance.now());at=performance.now()+w;setTimeout(function(){l.className+=" is-out"},w);return at};setTimeout(window.__v11open,2600);document.documentElement.classList.add("v11-leading")}catch(e){}})();</script>
 <div class="wrapper">
 
     <header class="nav">
         <div class="nav-logo">RYO STUDIO<span class="nav-mark">❋</span></div>
         <nav class="nav-links">
+            <a href="#premiere">Premiere</a>
             <a href="#journey">Journey</a>
             <a href="#works">Work</a>
             <a href="#awards">Awards</a>
@@ -1181,60 +1201,232 @@
         </div>
     </header>
 
-    <!-- ================= HERO ================= -->
-    <section id="hero">
-        <div class="projector-beam" aria-hidden="true"></div>
-        <span class="kanji-wm" aria-hidden="true">物語</span>
-        <div class="hero-inner">
-            <p class="hero-award-chip" data-lang-key="hero-award-line">JAPAN AI VIDEO AWARDS 2026 ・ グランプリ</p>
-            <p class="hero-sub" data-lang-key="hero-h1">Where <em>Stories</em><br>Come Alive</p>
-            <h1 class="hero-headline hero-heading">RYO STUDIO</h1>
-            <div class="hero-deck">
-                <div class="deck-card deck-card--main">
-                    <div class="deck-logo">Ryo Studio</div>
-                    <div class="deck-chip" aria-hidden="true"></div>
-                    <div class="deck-imprint">VISUAL STORYTELLER · SINCE 2024</div>
-                </div>
-                <div class="deck-card deck-card--thumb deck-card--tl" data-depth="0.6">
-                    <img src="https://img.youtube.com/vi/w98sWMe82BQ/hqdefault.jpg" alt="" loading="lazy">
-                </div>
-                <div class="deck-card deck-card--thumb deck-card--tr" data-depth="0.4">
-                    <img src="https://img.youtube.com/vi/Z8TOiDzkGac/hqdefault.jpg" alt="" loading="lazy">
-                </div>
-                <div class="deck-card deck-card--thumb deck-card--bl" data-depth="0.5">
-                    <img src="https://img.youtube.com/vi/xp4sub-rhXM/hqdefault.jpg" alt="" loading="lazy">
-                </div>
-                <div class="deck-card deck-card--thumb deck-card--br" data-depth="0.3">
-                    <img src="https://img.youtube.com/vi/Uvy3QIx8odM/hqdefault.jpg" alt="" loading="lazy">
-                </div>
-                <div class="usher" data-depth="1.15" role="img" aria-label="案内猫のフク">
-                    <img class="usher-img" src="images/usher-cat.png" alt="案内猫 フク" loading="lazy">
-                </div>
-                <div class="fuku-say">
-                    <p class="blur-intro" data-lang-key="v5-intro">はじめまして、案内猫の フク と申します。<br>RYO STUDIO の試写室へようこそ。</p>
-                    <p class="concierge-greet"><span id="typeline" data-lang-key="v5-greet">ようこそ。今夜は、どんな物語をご覧になりますか？</span><span class="tw-cursor" aria-hidden="true"></span></p>
+    <!-- shared SVG symbols (v11) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="v11-laurel" viewBox="0 0 120 104"><g id="v11-laurel-half" fill="currentColor"><path d="M47.02 89.94A42 42 0 0 1 41.59 12.25" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path transform="translate(42.87 88.35) rotate(-121.9)" d="M0 0C4.57 -4.52 10.97 -4.07 15.24 0C10.97 4.07 4.57 4.52 0 0Z"/><path transform="translate(42.87 88.35) rotate(-195.9)" d="M0 0C3.93 -4.52 9.43 -4.07 13.10 0C9.43 4.07 3.93 4.52 0 0Z"/><path transform="translate(32.23 81.51) rotate(-104.6)" d="M0 0C4.35 -4.30 10.43 -3.87 14.49 0C10.43 3.87 4.35 4.30 0 0Z"/><path transform="translate(32.23 81.51) rotate(-178.6)" d="M0 0C3.74 -4.30 8.97 -3.87 12.46 0C8.97 3.87 3.74 4.30 0 0Z"/><path transform="translate(24.11 71.81) rotate(-87.3)" d="M0 0C4.12 -4.08 9.89 -3.67 13.74 0C9.89 3.67 4.12 4.08 0 0Z"/><path transform="translate(24.11 71.81) rotate(-161.3)" d="M0 0C3.54 -4.08 8.51 -3.67 11.81 0C8.51 3.67 3.54 4.08 0 0Z"/><path transform="translate(19.24 60.13) rotate(-70.0)" d="M0 0C3.90 -3.85 9.35 -3.47 12.99 0C9.35 3.47 3.90 3.85 0 0Z"/><path transform="translate(19.24 60.13) rotate(-144.0)" d="M0 0C3.35 -3.85 8.04 -3.47 11.17 0C8.04 3.47 3.35 3.85 0 0Z"/><path transform="translate(18.07 47.54) rotate(-52.6)" d="M0 0C3.67 -3.63 8.81 -3.27 12.24 0C8.81 3.27 3.67 3.63 0 0Z"/><path transform="translate(18.07 47.54) rotate(-126.6)" d="M0 0C3.16 -3.63 7.58 -3.27 10.52 0C7.58 3.27 3.16 3.63 0 0Z"/><path transform="translate(20.71 35.16) rotate(-35.3)" d="M0 0C3.45 -3.41 8.27 -3.07 11.49 0C8.27 3.07 3.45 3.41 0 0Z"/><path transform="translate(20.71 35.16) rotate(-109.3)" d="M0 0C2.96 -3.41 7.11 -3.07 9.88 0C7.11 3.07 2.96 3.41 0 0Z"/><path transform="translate(26.91 24.13) rotate(-18.0)" d="M0 0C3.22 -3.19 7.73 -2.87 10.74 0C7.73 2.87 3.22 3.19 0 0Z"/><path transform="translate(26.91 24.13) rotate(-92.0)" d="M0 0C2.77 -3.19 6.65 -2.87 9.23 0C6.65 2.87 2.77 3.19 0 0Z"/><path transform="translate(36.11 15.45) rotate(-0.7)" d="M0 0C3.00 -2.96 7.19 -2.67 9.99 0C7.19 2.67 3.00 2.96 0 0Z"/><path transform="translate(36.11 15.45) rotate(-74.7)" d="M0 0C2.58 -2.96 6.18 -2.67 8.59 0C6.18 2.67 2.58 2.96 0 0Z"/><path transform="translate(41.59 12.25) rotate(-26.0)" d="M0 0C3.2 -2.6 7.4 -2.4 10 0C7.4 2.4 3.2 2.6 0 0Z"/></g><use href="#v11-laurel-half" transform="translate(120 0) scale(-1 1)"/></symbol>
+        <symbol id="v11-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></symbol>
+        <symbol id="v11-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    </svg>
+
+    <!-- ================= V11: TITLE SEQUENCE (hero) ================= -->
+    <!-- 「RYO STUDIO」の 9 文字 = 9 本の作品。リール (videos/hero-reel.mp4) は 1 作品 2.5 秒 × 9 本。
+         works の並び = リールの並び。act: yt (ライトボックス) / premiere (試写室のリール) / journey (FILM JOURNEY の章) -->
+    <script type="application/json" id="titleReel">
+    {"seg": 2.5, "src": "videos/hero-reel.mp4", "srcSmall": "videos/hero-reel-s.mp4", "poster": "images/hero-reel.webp",
+     "works": [
+        {"l": "R", "jp": "カギウタ", "en": "KAGIUTA", "tag": "FLAGSHIP", "tagEn": "FLAGSHIP", "act": "yt", "id": "kX9HlfK1VU8"},
+        {"l": "Y", "jp": "THE UNCALCULATED", "en": "THE UNCALCULATED", "sub": "― 空欄のままで ―", "tag": "最新作・3DCG", "tagEn": "NEW · 3DCG", "act": "premiere", "key": "uncalculated"},
+        {"l": "O", "jp": "約束", "en": "YAKUSOKU", "tag": "グランプリ", "tagEn": "GRAND PRIX", "act": "yt", "id": "HpPsWhL5luM"},
+        {"l": "S", "jp": "花送り", "en": "HANAOKURI", "tag": "SHORT ANIMATION", "tagEn": "SHORT ANIMATION", "act": "premiere", "key": "hanaokuri"},
+        {"l": "T", "jp": "風鈴", "en": "FUURIN", "tag": "ANIMATION", "tagEn": "ANIMATION", "act": "journey", "ch": 4},
+        {"l": "U", "jp": "十円で九十秒", "en": "TEN YEN, NINETY SECONDS", "tag": "3DCG SHORT", "tagEn": "3DCG SHORT", "act": "premiere", "key": "juuen"},
+        {"l": "D", "jp": "母の縫い目", "en": "HAHA NO NUIME", "tag": "ANIMATION", "tagEn": "ANIMATION", "act": "journey", "ch": 3},
+        {"l": "I", "jp": "めをとじて", "en": "CLOSE YOUR EYES", "tag": "SHORT ANIMATION", "tagEn": "SHORT ANIMATION", "act": "premiere", "key": "mewotojite"},
+        {"l": "O", "jp": "雪灯篭", "en": "YUKI-DORO", "tag": "ANIMATION", "tagEn": "ANIMATION", "act": "journey", "ch": 5}
+     ]}
+    </script>
+    <section id="hero" class="ttl" data-dark aria-label="RYO STUDIO — Visual Storyteller">
+        <div class="ttl-pin">
+            <div class="ttl-bg" aria-hidden="true"><i class="ttl-glow"></i><i class="ttl-grain"></i></div>
+            <video class="ttl-film" muted loop playsinline preload="none" poster="images/hero-reel.webp" aria-hidden="true" tabindex="-1"></video>
+            <div class="ttl-scrim" aria-hidden="true"></div>
+
+            <div class="ttl-top">
+                <p class="ttl-kicker"><span class="ttl-mark" aria-hidden="true">❋</span><span data-lang-key="hero-eyebrow">Visual Storyteller</span><i aria-hidden="true"></i><span class="ttl-roles">Animation · Promotion · Short Film</span></p>
+                <a href="#awards" class="ttl-award"><svg aria-hidden="true"><use href="#v11-laurel"/></svg><span data-lang-key="hero-award-line">JAPAN AI VIDEO AWARDS 2026 ・ グランプリ</span></a>
+            </div>
+
+            <div class="ttl-word">
+                <canvas class="ttl-canvas" aria-hidden="true"></canvas>
+                <h1 class="ttl-h1"><span>RYO</span> <span>STUDIO</span></h1>
+                <div class="ttl-hits" aria-hidden="true"></div>
+                <div class="ttl-monslot ttl-monslot--d" aria-hidden="true"></div>
+            </div>
+
+            <ol class="ttl-segs" aria-label="九つの作品 — 文字を選ぶと、その作品が映ります"></ol>
+            <div class="ttl-monslot ttl-monslot--m" aria-hidden="true"></div>
+
+            <div class="ttl-mon">
+                <span class="ttl-mon-live" aria-hidden="true"><i></i>NOW PLAYING</span>
+                <span class="ttl-mon-tc" aria-hidden="true">00:00:00:00</span>
+                <button type="button" class="ttl-mon-open" aria-label="この作品を観る"></button>
+                <div class="ttl-mon-low" aria-live="polite">
+                    <span class="ttl-mon-no">01<em>/09</em></span>
+                    <span class="ttl-mon-title">カギウタ</span>
+                    <span class="ttl-mon-sub">KAGIUTA</span>
+                    <span class="ttl-mon-tag">FLAGSHIP</span>
+                    <button type="button" class="ttl-mon-go"><span>本編を観る</span><svg aria-hidden="true"><use href="#v11-play"/></svg></button>
                 </div>
             </div>
-            <div class="concierge-block">
-                <div class="concierge-pills">
-                    <a href="#journey" class="pill-white" data-lang-key="v8-pill-journey">FILM JOURNEY ▾</a>
-                    <a href="#works" class="pill-white" data-lang-key="v5-pill-works">作品を観る</a>
-                    <a href="#awards" class="pill-white" data-lang-key="v5-pill-awards">受賞歴</a>
-                    <a href="#pricing" class="pill-white" data-lang-key="v5-pill-pricing">料金プラン</a>
-                    <a href="#services" class="pill-white" data-lang-key="v5-pill-flow">制作の流れ</a>
-                    <a href="#" class="btn-ghost showreel-link" data-video="UO9ty4c_ntQ" data-lang-key="hero-showreel"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Showreel</a>
+
+            <div class="ttl-foot">
+                <div class="ttl-usher">
+                    <div class="usher" role="img" aria-label="案内猫のフク">
+                        <img class="usher-img" src="images/usher-cat.png" alt="案内猫 フク" width="379" height="720">
+                    </div>
+                    <div class="fuku-say">
+                        <p class="blur-intro" data-lang-key="v5-intro">はじめまして、案内猫の フク と申します。<br>RYO STUDIO の試写室へようこそ。</p>
+                        <p class="concierge-greet"><span id="typeline" data-lang-key="v5-greet">ようこそ。今夜は、どんな物語をご覧になりますか？</span><span class="tw-cursor" aria-hidden="true"></span></p>
+                    </div>
+                </div>
+                <p class="ttl-tagline" data-lang-key="hero-h1">Where <em>Stories</em><br>Come Alive</p>
+                <div class="ttl-cta">
+                    <a href="#" class="btn-ghost showreel-link" data-video="UO9ty4c_ntQ" data-cursor="play" aria-label="SHOWREEL"><svg aria-hidden="true"><use href="#v11-play"/></svg><span data-lang-key="hero-showreel">Showreel</span></a>
                     <a href="https://x.com/ryo05m" target="_blank" rel="noopener noreferrer" class="btn-pill" data-magnetic><span data-lang-key="contact-cta-dm">XのDMで相談する</span></a>
                 </div>
             </div>
-            <a class="x-cat" href="https://x.com/intent/follow?screen_name=ryo05m" target="_blank" rel="noopener noreferrer" aria-label="X (旧Twitter) で RYO STUDIO をフォロー">
-                <img src="images/x-cat.webp" alt="" width="458" height="560">
-                <span class="x-cat-say" data-lang-key="v8-xcat-say">𝕏 で発信中！</span>
-            </a>
+
+            <div class="ttl-card" aria-hidden="true">
+                <p class="ttl-card-jp" data-lang-key="hero-tagline">映像という言葉で、あなたの物語を紡ぎます</p>
+                <p class="ttl-card-en">RYO STUDIO — SHOWREEL 2026</p>
+            </div>
+            <span class="ttl-scroll" aria-hidden="true"><b>SCROLL</b><i></i></span>
+            <i class="ttl-gate ttl-gate--t" aria-hidden="true"></i><i class="ttl-gate ttl-gate--b" aria-hidden="true"></i>
+        </div>
+    </section>
+
+    <!-- ================= V10: PREMIERE — 3D SCREENING ROOM ================= -->
+    <!-- 上映データ: yt に YouTube の動画 ID (11 文字) を入れると公開サイトで再生される。local は localhost の試写専用 -->
+    <script type="application/json" id="premiereData">
+    {"order": ["uncalculated", "hanaokuri", "mewotojite", "juuen", "showreel"],
+     "works": {
+        "uncalculated": {"title": "THE UNCALCULATED ― 空欄のままで ―", "titleEn": "THE UNCALCULATED", "head": "THE UNCALCULATED", "sub": "― 空欄のままで ―",
+            "kicker": ["3DCG Animation", "19 min 45 sec", "2026"], "poster": "images/premiere-uncalculated.webp", "loop": "videos/premiere-loop.mp4",
+            "log": "何でも答える旧型ロボット、くう。家族を別々の街へ分ける「最適な未来」を前に、初めて、答えないことを選ぶ。",
+            "logEn": "Kuu, an old household robot that answers everything, is asked to choose the optimal future — one that sends its family to separate cities. For the first time, it chooses not to answer.",
+            "tag": "計算に入らない、0.1%", "tagEn": "THE 0.1% THAT CANNOT BE CALCULATED", "reel": [
+            {"label": "ティザー", "labelEn": "TEASER", "dur": "1:06", "yt": "z_-Xvh6XIPM", "local": "_local/uncalculated_teaser.mp4"},
+            {"label": "本編", "labelEn": "FEATURE", "dur": "19:45", "yt": "", "local": "_local/uncalculated_feature.mp4"}]},
+        "hanaokuri": {"title": "花送り", "titleEn": "HANAOKURI", "head": "HANAOKURI", "sub": "― 花送り ―",
+            "kicker": ["Short Animation", "1 min 30 sec", "2026"], "poster": "images/now-hanaokuri.webp", "loop": "videos/loop-hanaokuri.mp4",
+            "log": "豪雨で傾く花の島。綱を守ってきた男は、自分で貼った刀の封を破り、剣士ロボに綱を断たせる。",
+            "logEn": "On a flower island tilting in the storm, a man breaks the seal he placed on a sword himself — and lets a swordsman robot cut the rope.", "reel": [
+            {"label": "本編", "labelEn": "FILM", "dur": "1:30", "yt": "", "local": "_local/hanaokuri.mp4"}]},
+        "mewotojite": {"title": "めをとじて", "titleEn": "CLOSE YOUR EYES", "head": "CLOSE YOUR EYES", "sub": "― めをとじて ―",
+            "kicker": ["Short Animation", "1 min 30 sec", "2026"], "poster": "images/now-mewotojite.webp", "loop": "videos/loop-mewotojite.mp4",
+            "log": "人に見られると止まるロボットの町。引っ越し前夜の少年は、相棒を動かすために目を閉じ、手を引かれて夜を歩く。",
+            "logEn": "In a town where robots stop when people look at them, a boy closes his eyes on the night before he moves — and lets his friend lead him by the hand.", "reel": [
+            {"label": "本編", "labelEn": "FILM", "dur": "1:30", "yt": "", "local": "_local/mewotojite.mp4"}]},
+        "juuen": {"title": "十円で九十秒", "titleEn": "NINETY SECONDS FOR TEN YEN", "head": "TEN YEN, NINETY SECONDS", "sub": "― 十円で九十秒 ―",
+            "kicker": ["Short Animation", "1 min 23 sec", "2026"], "poster": "images/now-juuen.webp", "loop": "videos/loop-juuen.mp4",
+            "log": "撤去前夜の屋上遊園地。ゴールすれば布を掛けられる遊具ロボと、最後の客が取っておいた十円。",
+            "logEn": "A rooftop amusement park on its last night. A ride robot that will be covered once it reaches the goal, and the ten yen its last guest kept.", "reel": [
+            {"label": "本編", "labelEn": "FILM", "dur": "1:23", "yt": "", "local": "_local/juuen.mp4"}]},
+        "showreel": {"title": "SHOWREEL", "titleEn": "SHOWREEL", "head": "SHOWREEL", "sub": "― 受賞作ダイジェスト ―",
+            "kicker": ["Award Works", "Digest"], "poster": "images/journey-poster-1.webp", "loop": "videos/journey.mp4",
+            "log": "グランプリ受賞作『約束』から長編パイロット『カギウタ』まで。RYO STUDIO のこれまでを一本で。",
+            "logEn": "From the grand-prix film “Yakusoku” to the feature pilot “Kagiuta” — RYO STUDIO so far, in one reel.", "reel": [
+            {"label": "SHOWREEL", "labelEn": "SHOWREEL", "dur": "", "yt": "UO9ty4c_ntQ"}]}
+    }}
+    </script>
+    <section id="premiere" class="prm" aria-label="PREMIERE — 3D試写室">
+        <div class="prm-pin">
+            <div class="prm-fallback" aria-hidden="true"></div>
+            <canvas class="prm-canvas" aria-hidden="true"></canvas>
+            <div class="prm-vignette" aria-hidden="true"></div>
+            <div class="prm-grain" aria-hidden="true"></div>
+            <div class="prm-threshold" aria-hidden="true"></div>
+            <div class="prm-hud" aria-hidden="true">
+                <div class="prm-hud-top"><span class="prm-rec"><b>SCREEN 01</b>&nbsp;PREMIERE</span><span class="prm-tc">RYO STUDIO THEATER — 2026</span></div>
+                <div class="prm-rail"><span>DOOR</span><span>AISLE</span><span>SEAT</span><span>SCREEN</span></div>
+                <div class="prm-bar"><i></i></div>
+            </div>
+            <span class="prm-tip" aria-hidden="true"></span>
+            <button type="button" class="prm-snd" aria-pressed="false">SOUND <b>OFF</b></button>
+            <!-- フィルムのストリップ (premiere/screening.js が premiereData から組み立てる) -->
+            <div class="prm-strip" hidden></div>
+
+            <div class="prm-stage prm-s1 on">
+                <span class="prm-eyebrow">World Premiere</span>
+                <div class="prm-mega" data-text="0.1%" aria-label="0.1%">0.1<small>%</small></div>
+                <p data-en="THE DOORS ARE OPEN">扉の先で、上映が始まります</p>
+                <div class="prm-scroll">SCROLL TO ENTER</div>
+            </div>
+
+            <div class="prm-stage prm-s2">
+                <div class="prm-ticket">
+                    <p class="prm-kicker"><span>3DCG Animation</span><span>19 min 45 sec</span><span>2026</span></p>
+                    <h2 class="prm-title">THE UNCALCULATED</h2>
+                    <p class="prm-title-jp">― 空欄のままで ―</p>
+                    <p class="prm-log" data-en="Kuu, an old household robot that answers everything, is asked to choose the optimal future — one that sends its family to separate cities. For the first time, it chooses not to answer.">何でも答える旧型ロボット、くう。家族を別々の街へ分ける「最適な未来」を前に、初めて、答えないことを選ぶ。</p>
+                    <div class="prm-cta">
+                        <button type="button" class="prm-btn" data-premiere="uncalculated" data-premiere-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span data-en="Watch from the teaser">ティザーから観る</span><small>1:06 → 19:45</small></button>
+                        <button type="button" class="prm-btn prm-btn--ghost" data-premiere="uncalculated" data-premiere-start="1"><span data-en="Feature only">本編だけ観る</span><small>19:45</small></button>
+                    </div>
+                    <div class="prm-flow"><b>TEASER</b><i></i><b data-en="FEATURE">本編</b></div>
+                </div>
+            </div>
+
+            <div class="prm-stage prm-s3">
+                <p data-en="THE <em>0.1%</em> THAT CANNOT BE CALCULATED">計算に入らない、<em>0.1%</em></p>
+                <button type="button" class="prm-btn" data-premiere="uncalculated" data-premiere-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span data-en="Start the screening">上映をはじめる</span><small>TEASER → FEATURE</small></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= V10: NOW SHOWING ================= -->
+    <section id="nowshowing" class="nws" aria-label="NOW SHOWING — 最新作">
+        <div class="nws-inner">
+            <div class="nws-head">
+                <h2 class="nws-h">NOW<br><b>SHOWING</b></h2>
+                <p class="nws-sub" data-en="The latest films. Robots and people, in short stories.">最新の完成作。<br>ロボットと人の、短い物語たち。</p>
+            </div>
+
+            <article class="nws-feature">
+                <button type="button" class="nws-feature-media" data-loop="videos/premiere-loop.mp4" data-premiere="uncalculated" data-premiere-start="0" aria-label="THE UNCALCULATED ティザーから観る">
+                    <img src="images/premiere-uncalculated.webp" alt="THE UNCALCULATED ― 空欄のままで ―" loading="lazy" width="1280" height="720">
+                    <span class="nws-play"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                </button>
+                <div class="nws-feature-body">
+                    <p class="prm-kicker"><span>Feature Presentation</span><span>19:45</span></p>
+                    <p class="nws-pct">0.1<small>%</small></p>
+                    <h3 class="prm-title" style="font-size:clamp(1.3rem,2.3vw,2rem)">THE UNCALCULATED</h3>
+                    <p class="prm-title-jp">― 空欄のままで ―</p>
+                    <p class="prm-log" data-en="Twelve years with one family. A city that scores every wish. An answer field left blank.">十二年、この家族と暮らしてきた。願いに点数がつく街で、回答欄は空欄のまま。</p>
+                    <div class="prm-cta">
+                        <button type="button" class="prm-btn" data-premiere="uncalculated" data-premiere-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span data-en="Teaser, then the feature">ティザー → 本編</span><small>1:06 → 19:45</small></button>
+                        <button type="button" class="prm-btn prm-btn--ghost" data-premiere="uncalculated" data-premiere-start="1"><span data-en="Feature">本編</span><small>19:45</small></button>
+                    </div>
+                </div>
+            </article>
+
+            <div class="nws-row">
+                <article class="nws-card">
+                    <button type="button" class="nws-card-media" data-loop="videos/loop-hanaokuri.mp4" data-premiere="hanaokuri" aria-label="花送り を上映する">
+                        <img src="images/now-hanaokuri.webp" alt="花送り" loading="lazy" width="960" height="540"><span class="nws-play"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                    </button>
+                    <div class="nws-stub">
+                        <p class="nws-meta"><span>Screen 02 — Short Film</span><span>1:30</span></p>
+                        <h3 class="nws-t">花送り</h3>
+                        <p class="nws-d" data-en="On a flower island tilting in the storm, a man breaks the seal he placed on a sword himself — and lets a swordsman robot cut the rope.">豪雨で傾く花の島。綱を守ってきた男は、自分で貼った刀の封を破り、剣士ロボに綱を断たせる。</p>
+                    </div>
+                </article>
+                <article class="nws-card">
+                    <button type="button" class="nws-card-media" data-loop="videos/loop-mewotojite.mp4" data-premiere="mewotojite" aria-label="めをとじて を上映する">
+                        <img src="images/now-mewotojite.webp" alt="めをとじて" loading="lazy" width="960" height="540"><span class="nws-play"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                    </button>
+                    <div class="nws-stub">
+                        <p class="nws-meta"><span>Screen 03 — Short Film</span><span>1:30</span></p>
+                        <h3 class="nws-t">めをとじて</h3>
+                        <p class="nws-d" data-en="In a town where robots stop when people look at them, a boy closes his eyes on the night before he moves — and lets his friend lead him by the hand.">人に見られると止まるロボットの町。引っ越し前夜の少年は、相棒を動かすために目を閉じ、手を引かれて夜を歩く。</p>
+                    </div>
+                </article>
+                <article class="nws-card">
+                    <button type="button" class="nws-card-media" data-loop="videos/loop-juuen.mp4" data-premiere="juuen" aria-label="十円で九十秒 を上映する">
+                        <img src="images/now-juuen.webp" alt="十円で九十秒" loading="lazy" width="960" height="540"><span class="nws-play"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                    </button>
+                    <div class="nws-stub">
+                        <p class="nws-meta"><span>Screen 04 — Short Film</span><span>1:23</span></p>
+                        <h3 class="nws-t">十円で九十秒</h3>
+                        <p class="nws-d" data-en="A rooftop amusement park on its last night. A ride robot that will be covered once it reaches the goal, and the ten yen its last guest kept.">撤去前夜の屋上遊園地。ゴールすれば布を掛けられる遊具ロボと、最後の客が取っておいた十円。</p>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 
     <!-- ================= V8: FILM JOURNEY ================= -->
-    <section id="journey" class="jny" aria-label="FILM JOURNEY — 六つの物語を歩く">
+    <section id="journey" class="jny" data-dark aria-label="FILM JOURNEY — 六つの物語を歩く">
         <div class="jny-track">
             <div class="jny-shell">
                 <video class="jny-film" muted playsinline preload="none" aria-hidden="true" poster="images/journey-poster-1.webp"></video>
@@ -1322,6 +1514,12 @@
         </style>
         </noscript>
     </section>
+
+    <!-- ================= V11: HOUSE LIGHTS UP (screening rooms → lobby) ================= -->
+    <div class="v11-lights v11-lights--up v11-lights--lobby">
+        <p class="v11-lights-label" aria-hidden="true"><i></i><span>INTERMISSION</span><i></i></p>
+        <p class="v11-lights-text" data-en="The lobby is this way.&lt;br&gt;Every film so far, and the person who makes them.">ロビーはこちらです。<br><span>これまでの作品と、</span><span>つくり手をご紹介します。</span></p>
+    </div>
 
     <!-- ================= MARQUEE ================= -->
     <section id="marquee" aria-hidden="true">
@@ -1530,6 +1728,10 @@
     <!-- ================= WORKS ================= -->
     <section id="works">
         <span class="sec-kanji sec-kanji--tl" aria-hidden="true">作</span>
+        <a class="x-cat" href="https://x.com/intent/follow?screen_name=ryo05m" target="_blank" rel="noopener noreferrer" aria-label="X (旧Twitter) で RYO STUDIO をフォロー">
+            <img src="images/x-cat.webp" alt="" loading="lazy" width="458" height="560">
+            <span class="x-cat-say" data-lang-key="v8-xcat-say">𝕏 で発信中！</span>
+        </a>
         <div class="container">
             <div class="section-head">
                 <h2 class="section-heading hero-heading">ALL WORKS</h2>
@@ -1545,6 +1747,56 @@
             </div>
 
             <div class="works-grid" data-skew>
+                <!-- V10: 最新作 (上映プレーヤーで開く) -->
+                <a href="#premiere" data-premiere="uncalculated" data-premiere-start="0" data-category="animation" class="work-card reveal" data-reveal data-reveal-delay="0.0" data-tilt data-cursor="play">
+                    <div class="work-card-thumbnail">
+                        <img src="images/premiere-uncalculated.webp" alt="THE UNCALCULATED ― 空欄のままで ―" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <div class="work-card-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                        <div class="work-card-badge work-card-badge--gold"><svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg><span>NEW</span></div>
+                    </div>
+                    <div class="work-card-info">
+                        <div class="work-card-category">3DCG アニメーション / Animation</div>
+                        <h3 class="work-card-title">THE UNCALCULATED ― 空欄のままで ―</h3>
+                        <p class="work-card-desc">何でも答える旧型ロボット、くう。家族を別々の街へ分ける「最適な未来」を前に、初めて答えないことを選ぶ (19分45秒)。ティザーから本編へ続けて上映。</p>
+                    </div>
+                </a>
+                <a href="#premiere" data-premiere="hanaokuri" data-category="animation" class="work-card reveal" data-reveal data-reveal-delay="0.0" data-tilt data-cursor="play">
+                    <div class="work-card-thumbnail">
+                        <img src="images/now-hanaokuri.webp" alt="花送り" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <div class="work-card-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    </div>
+                    <div class="work-card-info">
+                        <div class="work-card-category">ショートアニメ / Short Animation</div>
+                        <h3 class="work-card-title">花送り</h3>
+                        <p class="work-card-desc">豪雨で傾く花の島。綱を守ってきた男は、自分で貼った刀の封を破り、剣士ロボに綱を断たせる (1分30秒)。</p>
+                    </div>
+                </a>
+                <a href="#premiere" data-premiere="mewotojite" data-category="animation" class="work-card reveal" data-reveal data-reveal-delay="0.0" data-tilt data-cursor="play">
+                    <div class="work-card-thumbnail">
+                        <img src="images/now-mewotojite.webp" alt="めをとじて" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <div class="work-card-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    </div>
+                    <div class="work-card-info">
+                        <div class="work-card-category">ショートアニメ / Short Animation</div>
+                        <h3 class="work-card-title">めをとじて</h3>
+                        <p class="work-card-desc">人に見られると止まるロボットの町。引っ越し前夜の少年は、相棒を動かすために目を閉じる (1分30秒)。</p>
+                    </div>
+                </a>
+                <a href="#premiere" data-premiere="juuen" data-category="animation" class="work-card reveal" data-reveal data-reveal-delay="0.0" data-tilt data-cursor="play">
+                    <div class="work-card-thumbnail">
+                        <img src="images/now-juuen.webp" alt="十円で九十秒" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <div class="work-card-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    </div>
+                    <div class="work-card-info">
+                        <div class="work-card-category">ショートアニメ / Short Animation</div>
+                        <h3 class="work-card-title">十円で九十秒</h3>
+                        <p class="work-card-desc">撤去前夜の屋上遊園地。ゴールすれば布を掛けられる遊具ロボと、最後の客の十円 (1分23秒)。</p>
+                    </div>
+                </a>
                 <!-- カギウタ - FILM JOURNEY FLAGSHIP -->
                 <a href="#" data-video="kX9HlfK1VU8" data-category="animation" class="work-card reveal" data-reveal data-reveal-delay="0.0" data-tilt data-cursor="play">
                     <div class="work-card-thumbnail">
@@ -1851,8 +2103,9 @@
         </div>
     </section>
 
-    <!-- ================= AWARDS (white) ================= -->
-    <section id="awards" class="section-white">
+    <!-- ================= AWARDS — TROPHY ROOM (v11) ================= -->
+    <div class="v11-lights v11-lights--down" aria-hidden="true"></div>
+    <section id="awards" class="trophy" data-dark>
         <span class="sec-kanji sec-kanji--tr" aria-hidden="true">賞</span>
         <div class="awards-ticker" aria-hidden="true">
             <div class="awards-ticker-track">
@@ -1860,177 +2113,261 @@
             </div>
         </div>
         <div class="container">
-            <div class="section-head">
+            <div class="section-head trophy-head">
+                <p class="v11-kicker"><i></i><span>TROPHY ROOM</span></p>
                 <h2 class="section-heading" data-lang-key="awards-title">AWARDS</h2>
                 <p class="section-sub" data-lang-key="awards-sub">受賞歴</p>
+                <p class="trophy-hint"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="Press a wreath to screen the film that won it.">月桂冠を押すと、その受賞作を上映します。</span></p>
             </div>
-            <div class="awards-list">
-                <div class="award-row">
-                    <span class="award-num">01</span>
-                    <div class="award-body"><span class="award-prize">グランプリ<svg class="award-paw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="16.5" rx="6.5" ry="5.5"/><circle cx="5.5" cy="9" r="2.4"/><circle cx="9.5" cy="5" r="2.4"/><circle cx="14.5" cy="5" r="2.4"/><circle cx="18.5" cy="9" r="2.4"/></svg></span><span class="award-name">JAPAN AI VIDEO AWARDS 2026 予防医療普及部門</span></div>
-                    <span class="award-year">2026</span>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">02</span>
-                    <div class="award-body"><span class="award-prize">Best Director賞</span><span class="award-name">Vidu「Duscar」Awards</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">03</span>
-                    <div class="award-body"><span class="award-prize">優秀賞</span><span class="award-name">Anipop Award</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">04</span>
-                    <div class="award-body"><span class="award-prize">最優秀賞</span><span class="award-name">KAERUN AI「あったらいいな」CMコンテスト</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">05</span>
-                    <div class="award-body"><span class="award-prize">グランプリ ×3</span><span class="award-name">SOZO美術館 第29回コンペ</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">06</span>
-                    <div class="award-body"><span class="award-prize">準グランプリ</span><span class="award-name">SOZO美術館 第30回コンペ</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">07</span>
-                    <div class="award-body"><span class="award-prize">優秀賞</span><span class="award-name">幸手市映像コンテスト</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">08</span>
-                    <div class="award-body"><span class="award-prize">優秀賞</span><span class="award-name">泣けるAIショートアニメ</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">09</span>
-                    <div class="award-body"><span class="award-prize">SNS特別賞</span><span class="award-name">NICIドリームステージ大賞</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">10</span>
-                    <div class="award-body"><span class="award-prize">Silver賞</span><span class="award-name">ViduQreation Challenge</span></div>
-                </div>
-                <div class="award-row">
-                    <span class="award-num">11</span>
-                    <div class="award-body"><span class="award-prize">3位</span><span class="award-name">ミスターAIコンテスト</span></div>
-                </div>
-            </div>
+
+            <a href="#" class="trophy-grand reveal" data-tilt3d="3.2" data-reveal data-video="HpPsWhL5luM" data-cursor="play" aria-label="『約束』">
+                <span class="trophy-grand-wreath">
+                    <svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg>
+                    <span class="trophy-in">
+                        <em class="trophy-no">No. 01<svg class="award-paw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="16.5" rx="6.5" ry="5.5"/><circle cx="5.5" cy="9" r="2.4"/><circle cx="9.5" cy="5" r="2.4"/><circle cx="14.5" cy="5" r="2.4"/><circle cx="18.5" cy="9" r="2.4"/></svg></em>
+                        <b class="award-prize" data-en="Grand Prix">グランプリ</b>
+                        <em class="award-year">2026</em>
+                    </span>
+                </span>
+                <span class="trophy-grand-body">
+                    <span class="award-name" data-en="JAPAN AI VIDEO AWARDS 2026<br>Preventive Healthcare Category">JAPAN AI VIDEO AWARDS 2026<br>予防医療普及部門</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="Winning film — YAKUSOKU">受賞作 ―『約束』</span></span>
+                </span>
+                <span class="trophy-grand-still"><img src="images/journey-poster-2.webp" alt="" loading="lazy" width="1280" height="720"></span>
+            </a>
+
+            <ol class="trophy-wall">
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.00" data-video="Z8TOiDzkGac" data-orientation="portrait" data-cursor="play" aria-label="無銘 -MUMEI-">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">02</em><b class="award-prize" data-en="Best Director">Best Director賞</b></span></span>
+                    <span class="award-name">Vidu「Duscar」Awards</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>無銘 -MUMEI-</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.06" data-video="Z8TOiDzkGac" data-orientation="portrait" data-cursor="play" aria-label="無銘 -MUMEI-">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">03</em><b class="award-prize" data-en="Excellence Award">優秀賞</b></span></span>
+                    <span class="award-name">Anipop Award</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>無銘 -MUMEI-</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.12" data-video="UO9ty4c_ntQ" data-cursor="play" aria-label="KAERUN AI">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">04</em><b class="award-prize" data-en="Top Excellence Award">最優秀賞</b></span></span>
+                    <span class="award-name">KAERUN AI「あったらいいな」CMコンテスト</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>KAERUN AI</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.18" data-video="w98sWMe82BQ" data-cursor="play" aria-label="これも、日常の宝物。">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">05</em><b class="award-prize" data-en="Grand Prix ×3">グランプリ ×3</b></span></span>
+                    <span class="award-name">SOZO美術館 第29回コンペ</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="これも、日常の宝物。 and two more">これも、日常の宝物。ほか2作</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.24" data-video="Uvy3QIx8odM" data-cursor="play" aria-label="白浜 - あの日の空気感">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">06</em><b class="award-prize" data-en="Runner-up">準グランプリ</b></span></span>
+                    <span class="award-name">SOZO美術館 第30回コンペ</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>白浜 - あの日の空気感</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.00" data-video="xp4sub-rhXM" data-cursor="play" aria-label="幸手市 - 目に見えない幸せ">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">07</em><b class="award-prize" data-en="Excellence Award">優秀賞</b></span></span>
+                    <span class="award-name">幸手市映像コンテスト</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>幸手市 - 目に見えない幸せ</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.06" data-video="UOXAXAf5mB4" data-cursor="play" aria-label="最後の宿題">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">08</em><b class="award-prize" data-en="Excellence Award">優秀賞</b></span></span>
+                    <span class="award-name">泣けるAIショートアニメ</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>最後の宿題</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.12" data-video="sEeYbHs_qZM" data-cursor="play" aria-label="希望への筆跡">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">09</em><b class="award-prize" data-en="SNS Special Award">SNS特別賞</b></span></span>
+                    <span class="award-name">NICIドリームステージ大賞</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>希望への筆跡</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.18" data-video="D13aAFKnYGQ" data-cursor="play" aria-label="Survival Instinct">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">10</em><b class="award-prize" data-en="Silver Award">Silver賞</b></span></span>
+                    <span class="award-name">ViduQreation Challenge</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>Survival Instinct</span></span>
+                </a></li>
+                <li><a href="#" class="trophy-item reveal" data-reveal data-reveal-delay="0.24" data-video="LaB5PMDItJI" data-cursor="play" aria-label="AIスタイリスト降臨">
+                    <span class="trophy-wreath"><svg class="trophy-laurel" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><use href="#v11-laurel"/></svg><span class="trophy-in"><em class="trophy-no">11</em><b class="award-prize" data-en="3rd Place">3位</b></span></span>
+                    <span class="award-name">ミスターAIコンテスト</span>
+                    <span class="trophy-work"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span>AIスタイリスト降臨</span></span>
+                </a></li>
+            </ol>
         </div>
     </section>
 
-    <!-- ================= SERVICES (white) ================= -->
-    <section id="services" class="section-white">
+    <!-- ================= SERVICES — BOX OFFICE / PROGRAMME (v11) ================= -->
+    <div class="v11-lights v11-lights--up v11-lights--short" aria-hidden="true"></div>
+    <section id="services" class="section-white bx">
         <span class="sec-kanji sec-kanji--tl" aria-hidden="true">技</span>
         <div class="container">
             <div class="section-head">
+                <p class="v11-kicker v11-kicker--ink"><i></i><span>BOX OFFICE ― PROGRAMME</span></p>
                 <h2 class="section-heading" data-lang-key="services-title">What I Create</h2>
             </div>
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M15 10l5-3v10l-5-3z"/></svg></div>
-                    <h3>Promotion</h3>
-                    <p data-lang-key="service-promotion-desc">企業・サービス・商品の魅力を最大限に引き出すプロモーション映像を制作します。</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div>
-                    <h3>Animation</h3>
-                    <p data-lang-key="service-animation-desc">物語性のあるアニメーションで、感情に訴えかける映像体験をお届けします。SNS・スマホ視聴に最適な縦型ショートアニメにも対応。</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
-                    <h3>Short Film</h3>
-                    <p data-lang-key="service-shortfilm-desc">心に残るストーリーを、映像という形で紡ぎます。</p>
-                </div>
+                <article class="service-card reveal" data-reveal data-reveal-delay="0.00">
+                    <a href="#" class="service-still" data-video="UO9ty4c_ntQ" data-cursor="play" aria-label="KAERUN AI">
+                        <img src="https://img.youtube.com/vi/UO9ty4c_ntQ/hqdefault.jpg" alt="" loading="lazy">
+                        <span class="service-eg"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="Example — KAERUN AI">作例 ― KAERUN AI</span></span>
+                    </a>
+                    <div class="service-body">
+                        <span class="service-no" aria-hidden="true">A</span>
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M15 10l5-3v10l-5-3z"/></svg></div>
+                        <h3>Promotion</h3>
+                        <p data-lang-key="service-promotion-desc">企業・サービス・商品の魅力を最大限に引き出すプロモーション映像を制作します。</p>
+                    </div>
+                </article>
+                <article class="service-card reveal" data-reveal data-reveal-delay="0.08">
+                    <a href="#" class="service-still" data-video="kX9HlfK1VU8" data-cursor="play" aria-label="カギウタ / KAGIUTA">
+                        <img src="images/journey-poster-1.webp" alt="" loading="lazy" width="1280" height="720">
+                        <span class="service-eg"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="Example — KAGIUTA">作例 ― カギウタ</span></span>
+                    </a>
+                    <div class="service-body">
+                        <span class="service-no" aria-hidden="true">B</span>
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></div>
+                        <h3>Animation</h3>
+                        <p data-lang-key="service-animation-desc">物語性のあるアニメーションで、感情に訴えかける映像体験をお届けします。SNS・スマホ視聴に最適な縦型ショートアニメにも対応。</p>
+                    </div>
+                </article>
+                <article class="service-card reveal" data-reveal data-reveal-delay="0.16">
+                    <a href="#" class="service-still" data-video="HpPsWhL5luM" data-cursor="play" aria-label="『約束』">
+                        <img src="images/journey-poster-2.webp" alt="" loading="lazy" width="1280" height="720">
+                        <span class="service-eg"><svg aria-hidden="true" focusable="false"><use href="#v11-play"/></svg><span data-en="Example — YAKUSOKU">作例 ―『約束』</span></span>
+                    </a>
+                    <div class="service-body">
+                        <span class="service-no" aria-hidden="true">C</span>
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+                        <h3>Short Film</h3>
+                        <p data-lang-key="service-shortfilm-desc">心に残るストーリーを、映像という形で紡ぎます。</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- ================= PROCESS (white) ================= -->
-    <section class="process section-white">
+    <!-- ================= PROCESS — FROM SCRIPT TO SCREEN (v11: a strip of film) ================= -->
+    <section class="process section-white bx">
         <span class="sec-kanji sec-kanji--tr" aria-hidden="true">程</span>
         <div class="container">
             <div class="section-head">
+                <p class="v11-kicker v11-kicker--ink"><i></i><span>BOX OFFICE ― FROM SCRIPT TO SCREEN</span></p>
                 <h2 class="section-heading">PROCESS</h2>
                 <p class="section-kicker" data-lang-key="process-title">制作の流れ</p>
                 <p class="section-sub" data-lang-key="process-subtitle">お問い合わせから納品まで、スムーズな制作体験を</p>
             </div>
+        </div>
+        <div class="strip" data-strip>
             <div class="process-steps">
                 <div class="process-step">
+                    <span class="strip-scene" aria-hidden="true">SCENE</span>
                     <div class="process-step-num">01</div>
+                    <svg class="strip-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10h34v22H22l-9 7v-7H7z"/><path d="M15 18h18M15 24h11"/></svg>
                     <h4 data-lang-key="process-step1-title">お問い合わせ</h4>
                     <p data-lang-key="process-step1-desc">X(Twitter)のDMからお気軽にご連絡ください</p>
                 </div>
                 <div class="process-step">
+                    <span class="strip-scene" aria-hidden="true">SCENE</span>
                     <div class="process-step-num">02</div>
+                    <svg class="strip-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9h24v16H17l-6 5v-5H6z"/><path d="M34 19h8v14h-4v5l-6-5h-9v-4"/></svg>
                     <h4 data-lang-key="process-step2-title">ヒアリング</h4>
                     <p data-lang-key="process-step2-desc">目的・ターゲット・イメージを丁寧にお伺いします</p>
                 </div>
                 <div class="process-step">
+                    <span class="strip-scene" aria-hidden="true">SCENE</span>
                     <div class="process-step-num">03</div>
+                    <svg class="strip-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="17" height="12" rx="1.5"/><rect x="26" y="8" width="17" height="12" rx="1.5"/><rect x="5" y="27" width="17" height="12" rx="1.5"/><path d="M27 30h15M27 35h10"/><path d="M9 17l4-4 3 3 2-2"/></svg>
                     <h4 data-lang-key="process-step3-title">企画・構成</h4>
                     <p data-lang-key="process-step3-desc">ストーリーボードと演出プランをご提案</p>
                 </div>
                 <div class="process-step">
+                    <span class="strip-scene" aria-hidden="true">SCENE</span>
                     <div class="process-step-num">04</div>
+                    <svg class="strip-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20h36v19H6z"/><path d="M6 20l-1-6 35-7 1 6z"/><path d="M12 12.6l5 6.4M21 10.8l5 6.6M30 9l5 6.8"/><path d="M21 26l8 4.5-8 4.5z"/></svg>
                     <h4 data-lang-key="process-step4-title">制作</h4>
                     <p data-lang-key="process-step4-desc">AI技術と映像制作スキルを融合し、映像を制作します</p>
                 </div>
                 <div class="process-step">
+                    <span class="strip-scene" aria-hidden="true">SCENE</span>
                     <div class="process-step-num">05</div>
+                    <svg class="strip-pic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="15"/><circle cx="22" cy="22" r="2.4"/><circle cx="22" cy="13" r="3"/><circle cx="22" cy="31" r="3"/><circle cx="13" cy="22" r="3"/><circle cx="31" cy="22" r="3"/><path d="M22 37h21"/></svg>
                     <h4 data-lang-key="process-step5-title">納品</h4>
                     <p data-lang-key="process-step5-desc">修正対応の上、ご希望のフォーマットで納品</p>
                 </div>
             </div>
+            <i class="strip-head" aria-hidden="true"></i>
         </div>
     </section>
 
-    <!-- ================= PRICING (white) ================= -->
-    <section id="pricing" class="section-white">
+    <!-- ================= PRICING — BOX OFFICE / TICKETS (v11) ================= -->
+    <section id="pricing" class="section-white bx">
         <span class="sec-kanji sec-kanji--tl" aria-hidden="true">価</span>
         <div class="container">
             <div class="section-head">
+                <p class="v11-kicker v11-kicker--ink"><i></i><span>BOX OFFICE ― TICKETS</span></p>
                 <h2 class="section-heading">PRICE</h2>
                 <p class="section-kicker" data-lang-key="pricing-title">料金プラン</p>
                 <p class="section-sub" data-lang-key="pricing-subtitle">プロジェクトに合わせた最適なプランを</p>
             </div>
             <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-plan" data-lang-key="pricing-light-plan">Light</div>
-                    <div class="pricing-price"><span>¥</span>80,000<span>〜</span></div>
-                    <div class="pricing-unit" data-lang-key="pricing-light-unit">30秒以下の短尺動画</div>
-                    <ul class="pricing-features">
-                        <li data-lang-key="pricing-light-f1">SNS向けショート動画</li>
-                        <li data-lang-key="pricing-light-f2">シンプルな演出・構成</li>
-                        <li data-lang-key="pricing-light-f3">BGM・効果音込み</li>
-                        <li data-lang-key="pricing-light-f4">修正1回まで</li>
-                        <li data-lang-key="pricing-light-f5">納期：約1週間</li>
-                    </ul>
-                    <a href="#contact" class="pricing-cta" data-lang-key="pricing-cta">このプランで相談する</a>
+                <div class="pricing-card tkt reveal" data-tilt3d="4.5" data-reveal data-reveal-delay="0.00">
+                    <div class="tkt-top" data-sheen>
+                        <p class="tkt-admit" aria-hidden="true"><span>RYO STUDIO</span><span>ADMIT ONE STORY</span></p>
+                        <div class="tkt-row"><div class="pricing-plan" data-lang-key="pricing-light-plan">Light</div><span class="tkt-seat" aria-hidden="true">A</span></div>
+                        <div class="pricing-price"><span>¥</span>80,000<span>〜</span></div>
+                        <div class="pricing-unit" data-lang-key="pricing-light-unit">30秒以下の短尺動画</div>
+                    </div>
+                    <i class="tkt-perf" aria-hidden="true"></i>
+                    <div class="tkt-stub" data-sheen>
+                        <ul class="pricing-features">
+                            <li data-lang-key="pricing-light-f1">SNS向けショート動画</li>
+                            <li data-lang-key="pricing-light-f2">シンプルな演出・構成</li>
+                            <li data-lang-key="pricing-light-f3">BGM・効果音込み</li>
+                            <li data-lang-key="pricing-light-f4">修正1回まで</li>
+                            <li data-lang-key="pricing-light-f5">納期：約1週間</li>
+                        </ul>
+                        <p class="tkt-code" aria-hidden="true"><i></i><span>No. A — 30s</span></p>
+                        <a href="#contact" class="pricing-cta" data-lang-key="pricing-cta">このプランで相談する</a>
+                    </div>
                 </div>
-                <div class="pricing-card featured">
+                <div class="pricing-card featured tkt reveal" data-tilt3d="4.5" data-reveal data-reveal-delay="0.08">
                     <img class="pricing-peek" src="images/usher-cat.png" alt="" aria-hidden="true" loading="eager" width="379" height="720">
-                    <div class="pricing-plan" data-lang-key="pricing-standard-plan">Standard</div>
-                    <div class="pricing-price"><span>¥</span>200,000<span>〜</span></div>
-                    <div class="pricing-unit" data-lang-key="pricing-standard-unit">1分程度のアニメ・PR動画</div>
-                    <ul class="pricing-features">
-                        <li data-lang-key="pricing-standard-f1">ストーリーボード付き</li>
-                        <li data-lang-key="pricing-standard-f2">キャラクターデザイン</li>
-                        <li data-lang-key="pricing-standard-f3">演出・アニメーション</li>
-                        <li data-lang-key="pricing-standard-f4">BGM・効果音・SE込み</li>
-                        <li data-lang-key="pricing-standard-f5">修正2回まで</li>
-                        <li data-lang-key="pricing-standard-f6">納期：約2週間</li>
-                    </ul>
-                    <a href="#contact" class="pricing-cta featured" data-lang-key="pricing-cta">このプランで相談する</a>
+                    <div class="tkt-top" data-sheen>
+                        <p class="tkt-admit" aria-hidden="true"><span>RYO STUDIO</span><span>ADMIT ONE STORY</span></p>
+                        <div class="tkt-row"><div class="pricing-plan" data-lang-key="pricing-standard-plan">Standard</div><span class="tkt-seat" aria-hidden="true">B</span></div>
+                        <div class="pricing-price"><span>¥</span>200,000<span>〜</span></div>
+                        <div class="pricing-unit" data-lang-key="pricing-standard-unit">1分程度のアニメ・PR動画</div>
+                        <span class="tkt-holo" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><path id="tktHoloPath" d="M32 32m-23 0a23 23 0 1 1 46 0a23 23 0 1 1-46 0"/></defs><text><textPath href="#tktHoloPath">RYO STUDIO • ADMIT ONE • </textPath></text><text class="tkt-holo-c" x="32" y="38" text-anchor="middle">RS</text></svg></span>
+                    </div>
+                    <i class="tkt-perf" aria-hidden="true"></i>
+                    <div class="tkt-stub" data-sheen>
+                        <ul class="pricing-features">
+                            <li data-lang-key="pricing-standard-f1">ストーリーボード付き</li>
+                            <li data-lang-key="pricing-standard-f2">キャラクターデザイン</li>
+                            <li data-lang-key="pricing-standard-f3">演出・アニメーション</li>
+                            <li data-lang-key="pricing-standard-f4">BGM・効果音・SE込み</li>
+                            <li data-lang-key="pricing-standard-f5">修正2回まで</li>
+                            <li data-lang-key="pricing-standard-f6">納期：約2週間</li>
+                        </ul>
+                        <p class="tkt-code" aria-hidden="true"><i></i><span>No. B — 60s</span></p>
+                        <a href="#contact" class="pricing-cta featured" data-lang-key="pricing-cta">このプランで相談する</a>
+                    </div>
                 </div>
-                <div class="pricing-card">
-                    <div class="pricing-plan" data-lang-key="pricing-premium-plan">Premium</div>
-                    <div class="pricing-price"><span>¥</span>400,000<span>〜</span></div>
-                    <div class="pricing-unit" data-lang-key="pricing-premium-unit">2分以上 / 複雑な演出</div>
-                    <ul class="pricing-features">
-                        <li data-lang-key="pricing-premium-f1">フルストーリーボード</li>
-                        <li data-lang-key="pricing-premium-f2">オリジナルキャラ複数体</li>
-                        <li data-lang-key="pricing-premium-f3">高度な演出・VFX</li>
-                        <li data-lang-key="pricing-premium-f4">AI音声・ナレーション生成</li>
-                        <li data-lang-key="pricing-premium-f5">修正3回まで</li>
-                        <li data-lang-key="pricing-premium-f6">納期：約3〜4週間</li>
-                    </ul>
-                    <a href="#contact" class="pricing-cta" data-lang-key="pricing-cta">このプランで相談する</a>
+                <div class="pricing-card tkt reveal" data-tilt3d="4.5" data-reveal data-reveal-delay="0.16">
+                    <div class="tkt-top" data-sheen>
+                        <p class="tkt-admit" aria-hidden="true"><span>RYO STUDIO</span><span>ADMIT ONE STORY</span></p>
+                        <div class="tkt-row"><div class="pricing-plan" data-lang-key="pricing-premium-plan">Premium</div><span class="tkt-seat" aria-hidden="true">C</span></div>
+                        <div class="pricing-price"><span>¥</span>400,000<span>〜</span></div>
+                        <div class="pricing-unit" data-lang-key="pricing-premium-unit">2分以上 / 複雑な演出</div>
+                    </div>
+                    <i class="tkt-perf" aria-hidden="true"></i>
+                    <div class="tkt-stub" data-sheen>
+                        <ul class="pricing-features">
+                            <li data-lang-key="pricing-premium-f1">フルストーリーボード</li>
+                            <li data-lang-key="pricing-premium-f2">オリジナルキャラ複数体</li>
+                            <li data-lang-key="pricing-premium-f3">高度な演出・VFX</li>
+                            <li data-lang-key="pricing-premium-f4">AI音声・ナレーション生成</li>
+                            <li data-lang-key="pricing-premium-f5">修正3回まで</li>
+                            <li data-lang-key="pricing-premium-f6">納期：約3〜4週間</li>
+                        </ul>
+                        <p class="tkt-code" aria-hidden="true"><i></i><span>No. C — 120s+</span></p>
+                        <a href="#contact" class="pricing-cta" data-lang-key="pricing-cta">このプランで相談する</a>
+                    </div>
                 </div>
             </div>
             <p class="pricing-note" data-lang-key="pricing-note">※ 上記は目安です。プロジェクトの内容・規模により変動します。まずはお気軽にご相談ください。</p>
@@ -2039,10 +2376,11 @@
     </section>
 
     <!-- ================= FAQ (white) ================= -->
-    <section id="faq" class="section-white">
+    <section id="faq" class="section-white bx">
         <span class="sec-kanji sec-kanji--tr" aria-hidden="true">問</span>
         <div class="container">
             <div class="section-head">
+                <p class="v11-kicker v11-kicker--ink"><i></i><span>BOX OFFICE ― INFORMATION</span></p>
                 <h2 class="section-heading">FAQ</h2>
                 <p class="section-kicker" data-lang-key="faq-title">よくあるご質問</p>
                 <p class="section-sub" data-lang-key="faq-subtitle">ご依頼前の不安にお答えします</p>
@@ -2076,11 +2414,37 @@
         </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section id="contact">
+    <!-- ================= CONTACT — END CREDITS (v11) ================= -->
+    <section id="contact" class="fin" data-dark>
         <span class="sec-kanji sec-kanji--tl" aria-hidden="true">結</span>
         <img class="usher-bow reveal" src="images/usher-cat-bow.png" alt="案内猫 フク（お辞儀）" loading="lazy" data-reveal data-reveal-delay="0.15">
         <div class="container contact-inner">
+            <p class="v11-kicker v11-kicker--center"><i></i><span>END CREDITS</span><i></i></p>
+            <div class="fin-roll" aria-hidden="true">
+                <div class="fin-roll-track">
+                    <dl class="fin-credits">
+                        <div><dt>A PRODUCTION OF</dt><dd>RYO STUDIO</dd></div>
+                        <div><dt>ORIGINAL STORY</dt><dd data-en="YOURS">あなたの物語</dd></div>
+                        <div><dt>PLANNING &amp; SCRIPT</dt><dd>RYO</dd></div>
+                        <div><dt>DIRECTION</dt><dd>RYO</dd></div>
+                        <div><dt>ANIMATION &amp; EDIT</dt><dd>RYO STUDIO</dd></div>
+                        <div><dt>USHER</dt><dd data-en="FUKU, THE CAT">案内猫 フク</dd></div>
+                        <div><dt>SPECIAL THANKS</dt><dd data-en="YOU, FOR WATCHING THIS FAR"><span>ここまで観てくださった、</span><span>あなた</span></dd></div>
+                        <div><dt>COMING SOON</dt><dd data-en="YOUR FILM">あなたの作品</dd></div>
+                    </dl>
+                    <dl class="fin-credits">
+                        <div><dt>A PRODUCTION OF</dt><dd>RYO STUDIO</dd></div>
+                        <div><dt>ORIGINAL STORY</dt><dd data-en="YOURS">あなたの物語</dd></div>
+                        <div><dt>PLANNING &amp; SCRIPT</dt><dd>RYO</dd></div>
+                        <div><dt>DIRECTION</dt><dd>RYO</dd></div>
+                        <div><dt>ANIMATION &amp; EDIT</dt><dd>RYO STUDIO</dd></div>
+                        <div><dt>USHER</dt><dd data-en="FUKU, THE CAT">案内猫 フク</dd></div>
+                        <div><dt>SPECIAL THANKS</dt><dd data-en="YOU, FOR WATCHING THIS FAR"><span>ここまで観てくださった、</span><span>あなた</span></dd></div>
+                        <div><dt>COMING SOON</dt><dd data-en="YOUR FILM">あなたの作品</dd></div>
+                    </dl>
+                </div>
+            </div>
+            <p class="fin-next" data-en="That was tonight's programme. Next on screen: your story."><span>本日の上映は以上です。</span><span>次は、あなたの物語を。</span></p>
             <h2 class="section-heading hero-heading">LET'S TALK</h2>
             <p class="contact-lede" data-lang-key="contact-title">Let's Create Together</p>
             <p class="contact-subtitle" data-lang-key="contact-subtitle">プロジェクトのご相談はお気軽にどうぞ。<br>アイデア段階からでも喜んでお伺いします。</p>
@@ -2121,7 +2485,8 @@
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer>
+    <footer data-dark>
+        <button type="button" class="fin-rewind" data-rewind data-cursor="rewind"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 5v14L2 12zM22 5v14l-9-7z"/></svg><span data-en="Rewind and watch it again">巻き戻して、もう一度観る</span></button>
         <div class="footer-script" aria-hidden="true">Ryo.</div>
         <p class="footer-tagline" data-lang-key="footer-tagline">AI Agent x Video Production</p>
         <div class="footer-follow">
@@ -2132,6 +2497,7 @@
             </a>
         </div>
         <div class="footer-links" role="navigation" aria-label="Footer">
+            <a href="#premiere">Premiere</a>
             <a href="#journey">Journey</a>
             <a href="#works">Work</a>
             <a href="#awards">Awards</a>
@@ -2140,6 +2506,7 @@
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
         </div>
+        <p class="footer-fine" data-en="Fuku the usher cat is a work of fiction. Replies to your message are written by a real human, within 24 hours.">※ 案内猫フクは架空の猫です。ご相談には、本物の人間が24時間以内にお返事します。</p>
         <p class="footer-text" data-lang-key="footer-text">&copy; 2026 RYO STUDIO. All Rights Reserved.</p>
     </footer>
 
@@ -2169,7 +2536,7 @@
         'hero-tagline': { jp: '映像という言葉で、あなたの物語を紡ぎます', en: 'Crafting your story through the art of visual storytelling' },
         'hero-cta-works': { jp: '作品を観る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>', en: 'View Works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' },
         'hero-cta-contact': { jp: 'お問い合わせ', en: 'Contact' },
-        'hero-showreel': { jp: '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Showreel', en: '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Showreel' },
+        'hero-showreel': { jp: 'Showreel', en: 'Showreel' },
         'spotlight-eyebrow': { jp: 'JAPAN AI VIDEO AWARDS 2026 ／ 予防医療普及部門 グランプリ', en: 'JAPAN AI VIDEO AWARDS 2026 / Preventive Healthcare Category — Grand Prix' },
         'spotlight-statement': { jp: '予防医療の普及をテーマにしたショートフィルム。物語の力で、"伝わりにくい大切なこと"を心に届く映像にしました。企画・構成から演出・編集まで、一貫して手がけています。', en: 'A short film on preventive healthcare — turning an important, hard-to-tell message into a story that moves people. Planned, directed, and produced end to end.' },
         'awards-title': { jp: 'Awards', en: 'Awards' },
@@ -3616,5 +3983,9 @@
         observer.observe(band);
     })();
 </script>
+<script src="premiere/screening.js" defer></script>
+<script src="v11/title.js" defer></script>
+<script src="v11/site.js" defer></script>
+<script type="module" src="premiere/room.js"></script>
 </body>
 </html>
